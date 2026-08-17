@@ -1,0 +1,488 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>User Dashboard - Campus Item Recovery</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #333;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        .logout {
+            background: rgba(255,255,255,0.2);
+            padding: 9px 15px;
+            border-radius: 7px;
+        }
+
+        /* ================= CONTENT ================= */
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .welcome h1 {
+            margin: 0 0 10px;
+            color: #333;
+        }
+
+        .welcome p {
+            margin: 0;
+            color: #777;
+        }
+
+        /* ================= CARDS ================= */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            margin: 5px 0 10px;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 42px;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 11px;
+            margin-top: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            background: #667eea;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #5568d8;
+        }
+
+        /* Different button colors */
+
+        .lost {
+            background: #e85d75;
+        }
+
+        .lost:hover {
+            background: #d94b64;
+        }
+
+        .found {
+            background: #20a779;
+        }
+
+        .found:hover {
+            background: #168e65;
+        }
+
+        .search {
+            background: #667eea;
+        }
+
+        .claims {
+            background: #f39c12;
+        }
+
+        .claims:hover {
+            background: #db8709;
+        }
+
+        .notifications {
+            background: #8e5bd9;
+        }
+
+        .notifications:hover {
+            background: #7747bd;
+        }
+
+        .requests {
+            background: #3498db;
+        }
+
+        .requests:hover {
+            background: #2585c4;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 800px) {
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-link {
+                display: none;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 25px 15px;
+            }
+
+            .welcome {
+                padding: 22px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<div class="navbar">
+
+    <div class="logo">
+        🎓 Campus Item Recovery
+    </div>
+
+    <div class="nav-right">
+
+        <a href="/notifications" class="nav-link">
+            🔔 Notifications
+        </a>
+
+        <a href="/logout" class="nav-link logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<div class="container">
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h1>
+            Welcome, {{ name }}! 👋
+        </h1>
+
+        <p>
+            Manage your lost and found items easily from your dashboard.
+        </p>
+
+    </div>
+
+
+    <!-- ================= DASHBOARD CARDS ================= -->
+
+    <div class="grid">
+
+
+        <!-- REPORT LOST -->
+
+        <div class="card">
+
+            <div class="icon">
+                🔎
+            </div>
+
+            <h3>
+                Report Lost Item
+            </h3>
+
+            <p>
+                Report an item that you have lost on campus.
+            </p>
+
+            <a
+                href="/report-lost"
+                class="btn lost"
+            >
+                Report Lost
+            </a>
+
+        </div>
+
+
+        <!-- REPORT FOUND -->
+
+        <div class="card">
+
+            <div class="icon">
+                📦
+            </div>
+
+            <h3>
+                Report Found Item
+            </h3>
+
+            <p>
+                Submit details about an item you found.
+            </p>
+
+            <a
+                href="/report-found"
+                class="btn found"
+            >
+                Report Found
+            </a>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="card">
+
+            <div class="icon">
+                🔍
+            </div>
+
+            <h3>
+                Search Items
+            </h3>
+
+            <p>
+                Search through reported lost and found items.
+            </p>
+
+            <a
+                href="/search"
+                class="btn search"
+            >
+                Search Items
+            </a>
+
+        </div>
+
+
+        <!-- MY LOST ITEMS -->
+
+        <div class="card">
+
+            <div class="icon">
+                📋
+            </div>
+
+            <h3>
+                My Lost Items
+            </h3>
+
+            <p>
+                View the items you have reported as lost.
+            </p>
+
+            <a
+                href="/my-lost-items"
+                class="btn"
+            >
+                View My Items
+            </a>
+
+        </div>
+
+
+        <!-- MY CLAIMS -->
+
+        <div class="card">
+
+            <div class="icon">
+                🤝
+            </div>
+
+            <h3>
+                My Claims
+            </h3>
+
+            <p>
+                Track the status of your submitted claim requests.
+            </p>
+
+            <a
+                href="/my-claims"
+                class="btn claims"
+            >
+                View My Claims
+            </a>
+
+        </div>
+
+
+        <!-- CLAIM REQUESTS -->
+
+        <div class="card">
+
+            <div class="icon">
+                📥
+            </div>
+
+            <h3>
+                Claim Requests
+            </h3>
+
+            <p>
+                View requests related to items you have found.
+            </p>
+
+            <a
+                href="/claim-requests"
+                class="btn requests"
+            >
+                View Requests
+            </a>
+
+        </div>
+
+
+        <!-- NOTIFICATIONS -->
+
+        <div class="card">
+
+            <div class="icon">
+                🔔
+            </div>
+
+            <h3>
+                Notifications
+            </h3>
+
+            <p>
+                Check updates about your claims and recovered items.
+            </p>
+
+            <a
+                href="/notifications"
+                class="btn notifications"
+            >
+                View Notifications
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<div class="footer">
+
+    © 2026 Campus Item Recovery System
+
+</div>
+
+
+</body>
+</html>
+```

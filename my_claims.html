@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>My Claims</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f4f6fb;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📋 My Claims</h1>
+
+    {% if claims %}
+
+        {% for claim in claims %}
+
+        <div class="card">
+
+            <h2>
+                {{ claim["found_name"] }}
+            </h2>
+
+            <p>
+                <b>Your Lost Item:</b>
+                {{ claim["lost_name"] }}
+            </p>
+
+            <p>
+                <b>Your Message:</b>
+                {{ claim["message"] }}
+            </p>
+
+            <p class="status">
+                Status:
+                {{ claim["status"] }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card">
+            <h2>No claims yet.</h2>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

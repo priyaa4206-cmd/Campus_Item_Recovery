@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Report Lost Item</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 500px;
+            max-width: 100%;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4c63c7;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #667eea;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <h1>🔎 Report Lost Item</h1>
+
+        <p class="subtitle">
+            Enter the details of your lost item
+        </p>
+
+
+        <form method="POST">
+
+
+            <!-- ITEM NAME -->
+
+            <label>Item Name</label>
+
+            <input
+                type="text"
+                name="item_name"
+                placeholder="Example: Black Samsung Phone"
+                required
+            >
+
+
+            <!-- CATEGORY -->
+
+            <label>Category</label>
+
+            <select name="category" required>
+
+                <option value="">
+                    Select Category
+                </option>
+
+                <option value="Mobile">
+                    📱 Mobile
+                </option>
+
+                <option value="ID Card">
+                    🪪 ID Card
+                </option>
+
+                <option value="Wallet">
+                    👛 Wallet
+                </option>
+
+                <option value="Keys">
+                    🔑 Keys
+                </option>
+
+                <option value="Books">
+                    📚 Books
+                </option>
+
+                <option value="Bag">
+                    🎒 Bag
+                </option>
+
+                <option value="Other">
+                    📦 Other
+                </option>
+
+            </select>
+
+
+            <!-- DESCRIPTION -->
+
+            <label>Description</label>
+
+            <textarea
+                name="description"
+                placeholder="Describe your item... Example: Black Samsung phone with black cover"
+                required
+            ></textarea>
+
+
+            <!-- LOCATION -->
+
+            <label>Lost Location</label>
+
+            <input
+                type="text"
+                name="location"
+                placeholder="Example: College Library"
+                required
+            >
+
+
+            <!-- DATE -->
+
+            <label>Lost Date</label>
+
+            <input
+                type="date"
+                name="lost_date"
+                required
+            >
+
+
+            <!-- TIME -->
+
+            <label>Lost Time</label>
+
+            <input
+                type="time"
+                name="lost_time"
+                required
+            >
+
+
+            <!-- SUBMIT -->
+
+            <button type="submit">
+                Submit Lost Item
+            </button>
+
+
+        </form>
+
+
+        <a href="/dashboard" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

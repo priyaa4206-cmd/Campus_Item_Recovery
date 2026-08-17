@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications - Campus Item Recovery</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        .header {
+            background: #667eea;
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 35px auto;
+        }
+
+        .title {
+            margin-bottom: 25px;
+        }
+
+        .notification {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .notification h2 {
+            margin-top: 0;
+        }
+
+        .notification p {
+            line-height: 1.6;
+        }
+
+        .pending {
+            border-left: 6px solid #f0ad4e;
+        }
+
+        .approved {
+            border-left: 6px solid #28a745;
+        }
+
+        .rejected {
+            border-left: 6px solid #dc3545;
+        }
+
+        .recovered {
+            border-left: 6px solid #20c997;
+        }
+
+        .status {
+            display: inline-block;
+
+            padding: 8px 14px;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-recovered {
+            background: #d1f2eb;
+            color: #0c6251;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .back-btn {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 11px 18px;
+
+            background: #444;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h2>🎓 Campus Item Recovery</h2>
+
+    <a href="/dashboard">
+        Dashboard
+    </a>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <h1 class="title">
+        🔔 Notifications
+    </h1>
+
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+            {% if notification["status"] == "Pending" %}
+
+                <div class="notification pending">
+
+            {% elif notification["status"] == "Approved" %}
+
+                <div class="notification approved">
+
+            {% elif notification["status"] == "Rejected" %}
+
+                <div class="notification rejected">
+
+            {% elif notification["status"] == "Recovered" %}
+
+                <div class="notification recovered">
+
+            {% else %}
+
+                <div class="notification">
+
+            {% endif %}
+
+
+                <h2>
+                    📦 {{ notification["item_name"] }}
+                </h2>
+
+
+                <p>
+                    {{ notification["message"] }}
+                </p>
+
+
+                <p>
+
+                    <b>Status:</b>
+
+                    {% if notification["status"] == "Pending" %}
+
+                        <span class="status status-pending">
+                            🟡 Pending
+                        </span>
+
+                    {% elif notification["status"] == "Approved" %}
+
+                        <span class="status status-approved">
+                            🟢 Approved
+                        </span>
+
+                    {% elif notification["status"] == "Rejected" %}
+
+                        <span class="status status-rejected">
+                            🔴 Rejected
+                        </span>
+
+                    {% elif notification["status"] == "Recovered" %}
+
+                        <span class="status status-recovered">
+                            🟢 Recovered
+                        </span>
+
+                    {% else %}
+
+                        <span class="status">
+                            {{ notification["status"] }}
+                        </span>
+
+                    {% endif %}
+
+                </p>
+
+
+                <p>
+                    <small>
+                        {{ notification["date"] }}
+                    </small>
+                </p>
+
+
+            </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>
+                🔔 No Notifications
+            </h2>
+
+            <p>
+                You don't have any notifications yet.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <a
+        href="/dashboard"
+        class="back-btn">
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>
+
+
+</body>
+
+</html>

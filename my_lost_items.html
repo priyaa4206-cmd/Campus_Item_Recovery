@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Lost Items</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+        }
+
+        .navbar {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .ai-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 18px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .ai-button:hover {
+            background: #4c63c7;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 10px;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>📋 My Lost Items</h2>
+    </div>
+
+    <div class="container">
+
+        {% if lost_items %}
+
+            {% for item in lost_items %}
+
+            <div class="card">
+
+                <h2>
+                    🔴 {{ item["item_name"] }}
+                </h2>
+
+                <p>
+                    <b>Category:</b>
+                    {{ item["category"] }}
+                </p>
+
+                <p>
+                    <b>Description:</b>
+                    {{ item["description"] }}
+                </p>
+
+                <p>
+                    <b>Location:</b>
+                    {{ item["location"] }}
+                </p>
+
+                <p>
+                    <b>Date:</b>
+                    {{ item["lost_date"] }}
+                </p>
+
+                <p>
+                    <b>Time:</b>
+                    {{ item["lost_time"] }}
+                </p>
+
+                <a
+                    href="/ai-match/{{ item['id'] }}"
+                    class="ai-button"
+                >
+                    🤖 Find AI Matches
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="card">
+
+                <h2>No Lost Items</h2>
+
+                <p>
+                    You have not reported any lost items yet.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        <a href="/dashboard" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

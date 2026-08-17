@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Search Items</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+        }
+
+        .navbar {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .search-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            padding: 12px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .lost {
+            border-left: 5px solid #e74c3c;
+        }
+
+        .found {
+            border-left: 5px solid #27ae60;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #667eea;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="navbar">
+
+    <h2>🔎 Campus Item Search</h2>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- SEARCH FORM -->
+
+    <div class="search-box">
+
+        <form method="GET" action="/search">
+
+            <input
+                type="text"
+                name="query"
+                placeholder="Search item, description or location"
+                value="{{ query }}"
+            >
+
+            <select name="category">
+
+                <option value="">All Categories</option>
+
+                <option value="Mobile"
+                    {% if category == "Mobile" %}selected{% endif %}>
+                    Mobile
+                </option>
+
+                <option value="ID Card"
+                    {% if category == "ID Card" %}selected{% endif %}>
+                    ID Card
+                </option>
+
+                <option value="Wallet"
+                    {% if category == "Wallet" %}selected{% endif %}>
+                    Wallet
+                </option>
+
+                <option value="Keys"
+                    {% if category == "Keys" %}selected{% endif %}>
+                    Keys
+                </option>
+
+                <option value="Books"
+                    {% if category == "Books" %}selected{% endif %}>
+                    Books
+                </option>
+
+                <option value="Bag"
+                    {% if category == "Bag" %}selected{% endif %}>
+                    Bag
+                </option>
+
+                <option value="Other"
+                    {% if category == "Other" %}selected{% endif %}>
+                    Other
+                </option>
+
+            </select>
+
+
+            <select name="item_type">
+
+                <option value="all"
+                    {% if item_type == "all" %}selected{% endif %}>
+                    Lost & Found
+                </option>
+
+                <option value="lost"
+                    {% if item_type == "lost" %}selected{% endif %}>
+                    Lost Items
+                </option>
+
+                <option value="found"
+                    {% if item_type == "found" %}selected{% endif %}>
+                    Found Items
+                </option>
+
+            </select>
+
+
+            <button type="submit">
+                🔍 Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- LOST ITEMS -->
+
+    {% if item_type in ["all", "lost"] %}
+
+    <div class="section">
+
+        <h2>🔴 Lost Items</h2>
+
+        {% if lost_items %}
+
+            {% for item in lost_items %}
+
+            <div class="card lost">
+
+                <h3>{{ item["item_name"] }}</h3>
+
+                <p>
+                    <b>Category:</b>
+                    {{ item["category"] }}
+                </p>
+
+                <p>
+                    <b>Description:</b>
+                    {{ item["description"] }}
+                </p>
+
+                <p>
+                    <b>Location:</b>
+                    {{ item["location"] }}
+                </p>
+
+                <p>
+                    <b>Date:</b>
+                    {{ item["lost_date"] }}
+                </p>
+
+                <p>
+                    <b>Time:</b>
+                    {{ item["lost_time"] }}
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No lost items found.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- FOUND ITEMS -->
+
+    {% if item_type in ["all", "found"] %}
+
+    <div class="section">
+
+        <h2>🟢 Found Items</h2>
+
+        {% if found_items %}
+
+            {% for item in found_items %}
+
+            <div class="card found">
+
+                <h3>{{ item["item_name"] }}</h3>
+
+                <p>
+                    <b>Category:</b>
+                    {{ item["category"] }}
+                </p>
+
+                <p>
+                    <b>Description:</b>
+                    {{ item["description"] }}
+                </p>
+
+                <p>
+                    <b>Location:</b>
+                    {{ item["location"] }}
+                </p>
+
+                <p>
+                    <b>Date:</b>
+                    {{ item["found_date"] }}
+                </p>
+
+                <p>
+                    <b>Time:</b>
+                    {{ item["found_time"] }}
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No found items found.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    <a href="/dashboard" class="back">
+        ← Back to Dashboard
+    </a>
+
+
+</div>
+
+</body>
+
+</html>

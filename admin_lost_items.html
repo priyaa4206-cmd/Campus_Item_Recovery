@@ -1,0 +1,695 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Lost Items - Campus Item Recovery</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+
+            padding: 18px 35px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-label {
+            background: rgba(255,255,255,0.18);
+            padding: 8px 13px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+
+            background: rgba(255,255,255,0.18);
+
+            padding: 9px 15px;
+
+            border-radius: 7px;
+        }
+
+        .logout:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            width: 94%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .title {
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            margin: 0 0 8px;
+        }
+
+        .title p {
+            margin: 0;
+            color: #666;
+        }
+
+        /* ================= TOP BAR ================= */
+
+        .top-bar {
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 14px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .count-area {
+            font-size: 16px;
+        }
+
+        .count {
+            display: inline-block;
+
+            background: #e85d75;
+            color: white;
+
+            padding: 7px 14px;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+
+            margin-left: 5px;
+        }
+
+        .search-box {
+            width: 300px;
+
+            padding: 11px 14px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+        .search-box:focus {
+            border-color: #667eea;
+        }
+
+        /* ================= TABLE ================= */
+
+        .section {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 14px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f1f3ff;
+
+            padding: 14px 12px;
+
+            text-align: left;
+
+            font-size: 13px;
+
+            color: #444;
+
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+
+            border-bottom: 1px solid #eee;
+
+            text-align: left;
+
+            vertical-align: top;
+
+            font-size: 13px;
+        }
+
+        tbody tr:hover {
+            background: #fafaff;
+        }
+
+        /* ================= BADGES ================= */
+
+        .id-badge {
+            background: #eef0ff;
+
+            color: #5269d9;
+
+            padding: 6px 9px;
+
+            border-radius: 7px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+        .category-badge {
+            display: inline-block;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            background: #ffe5e5;
+
+            color: #b00020;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+        .item-name {
+            font-weight: bold;
+
+            color: #333;
+
+            font-size: 14px;
+        }
+
+        .description {
+            max-width: 220px;
+
+            line-height: 1.5;
+
+            color: #666;
+        }
+
+        .location {
+            color: #555;
+
+            white-space: nowrap;
+        }
+
+        .date {
+            white-space: nowrap;
+        }
+
+        .user-badge {
+            background: #eef7ff;
+
+            color: #2878b5;
+
+            padding: 6px 10px;
+
+            border-radius: 7px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty {
+            text-align: center;
+
+            padding: 35px;
+
+            color: #777;
+        }
+
+        /* ================= BACK BUTTON ================= */
+
+        .back-btn {
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding: 11px 18px;
+
+            background: #667eea;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #5568d8;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            text-align: center;
+
+            padding: 30px;
+
+            color: #888;
+
+            font-size: 13px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width: 750px) {
+
+            .header {
+                padding: 15px 18px;
+            }
+
+            .admin-label {
+                display: none;
+            }
+
+            .container {
+                width: 95%;
+                margin: 25px auto;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            th,
+            td {
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <div class="logo">
+        🎓 Campus Item Recovery
+    </div>
+
+    <div class="header-right">
+
+        <span class="admin-label">
+            🛠️ Administrator
+        </span>
+
+        <a href="/logout"
+           class="logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+
+    <!-- TITLE -->
+
+    <div class="title">
+
+        <h1>
+            🔴 Manage Lost Items
+        </h1>
+
+        <p>
+            View and monitor all lost item reports submitted by users.
+        </p>
+
+    </div>
+
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="top-bar">
+
+        <div class="count-area">
+
+            🔎 Total Lost Items:
+
+            <span class="count">
+                {{ lost_items|length }}
+            </span>
+
+        </div>
+
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="🔍 Search lost items..."
+            onkeyup="searchItems()"
+        >
+
+    </div>
+
+
+    <!-- ================= TABLE ================= -->
+
+    <div class="section">
+
+        <div class="table-container">
+
+            <table id="lostItemsTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Item
+                        </th>
+
+                        <th>
+                            Category
+                        </th>
+
+                        <th>
+                            Description
+                        </th>
+
+                        <th>
+                            Location
+                        </th>
+
+                        <th>
+                            Lost Date
+                        </th>
+
+                        <th>
+                            Time
+                        </th>
+
+                        <th>
+                            Reported By
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                {% if lost_items %}
+
+
+                    {% for item in lost_items %}
+
+
+                    <tr>
+
+
+                        <!-- ID -->
+
+                        <td>
+
+                            <span class="id-badge">
+                                #{{ item["id"] }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- ITEM -->
+
+                        <td>
+
+                            <div class="item-name">
+                                {{ item["item_name"] }}
+                            </div>
+
+                        </td>
+
+
+                        <!-- CATEGORY -->
+
+                        <td>
+
+                            <span class="category-badge">
+                                {{ item["category"] }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- DESCRIPTION -->
+
+                        <td>
+
+                            <div class="description">
+                                {{ item["description"] }}
+                            </div>
+
+                        </td>
+
+
+                        <!-- LOCATION -->
+
+                        <td>
+
+                            <div class="location">
+                                📍 {{ item["location"] }}
+                            </div>
+
+                        </td>
+
+
+                        <!-- DATE -->
+
+                        <td>
+
+                            <div class="date">
+                                {{ item["lost_date"] }}
+                            </div>
+
+                        </td>
+
+
+                        <!-- TIME -->
+
+                        <td>
+
+                            {{ item["lost_time"] }}
+
+                        </td>
+
+
+                        <!-- USER -->
+
+                        <td>
+
+                            <span class="user-badge">
+
+                                👤
+                                {{ item["user_name"] }}
+
+                            </span>
+
+                            <br>
+
+                            <small style="color:#777;">
+                                {{ item["user_email"] }}
+                            </small>
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="empty"
+                        >
+
+                            🔎 No lost items found.
+
+                        </td>
+
+                    </tr>
+
+
+                {% endif %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK -->
+
+    <a
+        href="/admin"
+        class="back-btn"
+    >
+        ← Back to Admin Dashboard
+    </a>
+
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<div class="footer">
+
+    © 2026 Campus Item Recovery System | Admin Panel
+
+</div>
+
+
+<!-- ================= SEARCH ================= -->
+
+<script>
+
+function searchItems() {
+
+    let input =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    let rows =
+        document
+        .getElementById("lostItemsTable")
+        .getElementsByTagName("tbody")[0]
+        .getElementsByTagName("tr");
+
+
+    for (let i = 0; i < rows.length; i++) {
+
+        let text =
+            rows[i]
+            .innerText
+            .toLowerCase();
+
+
+        if (text.includes(input)) {
+
+            rows[i].style.display = "";
+
+        } else {
+
+            rows[i].style.display = "none";
+
+        }
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
+```

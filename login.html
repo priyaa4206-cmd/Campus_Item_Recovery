@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Campus Item Recovery</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #667eea,
+                    #764ba2
+                );
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            background: white;
+
+            padding: 35px;
+
+            width: 380px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .role-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .role-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .role-option {
+            flex: 1;
+            padding: 13px;
+
+            border: 2px solid #ddd;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+        .role-option:hover {
+            border-color: #667eea;
+        }
+
+        .role-option input {
+            display: none;
+        }
+
+        .role-option:has(input:checked) {
+            background: #eef0ff;
+            border-color: #667eea;
+            color: #5269d9;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+
+            padding: 12px;
+
+            margin: 8px 0 15px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 7px;
+
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+
+            padding: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #667eea,
+                    #764ba2
+                );
+
+            color: white;
+
+            border: none;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .register {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            color: #667eea;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+        .register:hover {
+            text-decoration: underline;
+        }
+
+        .admin-note {
+            margin-top: 15px;
+
+            padding: 10px;
+
+            background: #fff8e1;
+
+            border-radius: 7px;
+
+            color: #856404;
+
+            font-size: 12px;
+
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="box">
+
+
+    <h2>
+        🔐 Campus Item Recovery
+    </h2>
+
+
+    <div class="subtitle">
+        Login to continue
+    </div>
+
+
+    <form method="POST">
+
+
+        <!-- ROLE -->
+
+        <div class="role-title">
+            Login As
+        </div>
+
+
+        <div class="role-container">
+
+
+            <label class="role-option">
+
+                <input
+                    type="radio"
+                    name="role"
+                    value="user"
+                    checked
+                >
+
+                👤 User
+
+            </label>
+
+
+            <label class="role-option">
+
+                <input
+                    type="radio"
+                    name="role"
+                    value="admin"
+                >
+
+                🛠️ Admin
+
+            </label>
+
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+        >
+
+
+        <!-- PASSWORD -->
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+        >
+
+
+        <button type="submit">
+            Login
+        </button>
+
+
+    </form>
+
+
+    <a
+        href="/register"
+        class="register"
+    >
+        Create New User Account
+    </a>
+
+
+    <div class="admin-note">
+
+        🛠️ Select <b>Admin</b> only if you have administrator credentials.
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

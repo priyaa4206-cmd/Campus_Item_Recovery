@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Claim Requests</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f4f6fb;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        a {
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: white;
+            margin-right: 8px;
+        }
+
+        .approve {
+            background: #28a745;
+        }
+
+        .reject {
+            background: #dc3545;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📩 Claim Requests</h1>
+
+    {% if claims %}
+
+        {% for claim in claims %}
+
+        <div class="card">
+
+            <h2>
+                📦 {{ claim["found_name"] }}
+            </h2>
+
+            <p>
+                <b>Claimant:</b>
+                {{ claim["claimant_name"] }}
+            </p>
+
+            <p>
+                <b>Email:</b>
+                {{ claim["claimant_email"] }}
+            </p>
+
+            <p>
+                <b>Lost Item:</b>
+                {{ claim["lost_name"] }}
+            </p>
+
+            <p>
+                <b>Verification Message:</b>
+                {{ claim["message"] }}
+            </p>
+
+            <p>
+                <b>Status:</b>
+                {{ claim["status"] }}
+            </p>
+
+            {% if claim["status"] == "Pending" %}
+
+                <a
+                    class="approve"
+                    href="/approve-claim/{{ claim['id'] }}">
+                    ✅ Approve
+                </a>
+
+                <a
+                    class="reject"
+                    href="/reject-claim/{{ claim['id'] }}">
+                    ❌ Reject
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card">
+
+            <h2>No claim requests.</h2>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

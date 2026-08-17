@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Matches - Campus Item Recovery</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            background: #667eea;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+
+        /* =========================
+           LOST ITEM CARD
+        ========================= */
+
+        .lost-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .lost-card h1 {
+            margin-top: 0;
+        }
+
+        .lost-card p {
+            line-height: 1.6;
+        }
+
+        /* =========================
+           MATCH TITLE
+        ========================= */
+
+        .match-title {
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           MATCH CARD
+        ========================= */
+
+        .match-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .match-card h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .match-card p {
+            line-height: 1.6;
+        }
+
+        /* =========================
+           SCORE
+        ========================= */
+
+        .score {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: #eef1ff;
+            color: #4b5fd5;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* =========================
+           CLAIM BUTTON
+        ========================= */
+
+        .claim-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .claim-btn:hover {
+            background: #5368d8;
+        }
+
+        /* =========================
+           NO MATCH
+        ========================= */
+
+        .no-match {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        /* =========================
+           BACK BUTTON
+        ========================= */
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 18px;
+            background: #444;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<div class="header">
+
+    <h2>🎓 Campus Item Recovery</h2>
+
+    <a href="/dashboard">
+        Dashboard
+    </a>
+
+</div>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div class="container">
+
+
+    <!-- =========================
+         LOST ITEM
+    ========================= -->
+
+    <div class="lost-card">
+
+        <h1>
+            🤖 AI Matching Results
+        </h1>
+
+        <h2>
+            Your Lost Item
+        </h2>
+
+        <p>
+            <b>Item Name:</b>
+            {{ lost_item["item_name"] }}
+        </p>
+
+        <p>
+            <b>Category:</b>
+            {{ lost_item["category"] }}
+        </p>
+
+        <p>
+            <b>Description:</b>
+            {{ lost_item["description"] }}
+        </p>
+
+        <p>
+            <b>Location:</b>
+            {{ lost_item["location"] }}
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         MATCHES
+    ========================= -->
+
+    <h2 class="match-title">
+        🔍 Possible Found Item Matches
+    </h2>
+
+
+    {% if matches %}
+
+
+        {% for match in matches %}
+
+        <div class="match-card">
+
+
+            <h2>
+                📦 {{ match["item"]["item_name"] }}
+            </h2>
+
+
+            <p>
+                <b>Category:</b>
+                {{ match["item"]["category"] }}
+            </p>
+
+
+            <p>
+                <b>Description:</b>
+                {{ match["item"]["description"] }}
+            </p>
+
+
+            <p>
+                <b>Found Location:</b>
+                {{ match["item"]["location"] }}
+            </p>
+
+
+            <p>
+                <b>Found Date:</b>
+                {{ match["item"]["found_date"] }}
+            </p>
+
+
+            <p>
+                <b>Found Time:</b>
+                {{ match["item"]["found_time"] }}
+            </p>
+
+
+            <!-- =====================
+                 AI SCORE
+            ====================== -->
+
+            <div class="score">
+
+                🤖 AI Match Score:
+                {{ "%.2f"|format(match["score"]) }}%
+
+            </div>
+
+
+            <!-- =====================
+                 AI STATUS
+            ====================== -->
+
+            <div class="status">
+
+                {{ match["status"] }}
+
+            </div>
+
+
+            <!-- =====================
+                 CLAIM BUTTON
+            ====================== -->
+
+            {% if match["score"] >= 40 %}
+
+            <br>
+
+            <a
+                class="claim-btn"
+                href="/claim/{{ lost_item['id'] }}/{{ match['item']['id'] }}">
+
+                📩 Claim This Item
+
+            </a>
+
+            {% endif %}
+
+
+        </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+
+        <div class="no-match">
+
+            <h2>
+                😕 No Found Items Available
+            </h2>
+
+            <p>
+                Currently there are no available found
+                items to compare with your lost item.
+            </p>
+
+        </div>
+
+
+    {% endif %}
+
+
+    <!-- =========================
+         BACK
+    ========================= -->
+
+    <a
+        class="back-btn"
+        href="/my-lost-items">
+
+        ← Back to My Lost Items
+
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

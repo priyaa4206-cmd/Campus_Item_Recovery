@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Claim Item</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f4f6fb;
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📦 Claim Item</h1>
+
+        <h2>{{ found_item["item_name"] }}</h2>
+
+        <p>
+            <b>Category:</b>
+            {{ found_item["category"] }}
+        </p>
+
+        <p>
+            <b>Description:</b>
+            {{ found_item["description"] }}
+        </p>
+
+        <p>
+            <b>Location:</b>
+            {{ found_item["location"] }}
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>🔐 Verification Message</h2>
+
+        <p>
+            Enter details that can help verify that this is your item.
+        </p>
+
+        <form method="POST">
+
+            <textarea
+                name="message"
+                placeholder="Example: Mention identifying details of your item..."
+                required></textarea>
+
+            <br>
+
+            <button type="submit">
+                📩 Submit Claim
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

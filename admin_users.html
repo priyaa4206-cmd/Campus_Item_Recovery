@@ -1,0 +1,592 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Users - Campus Item Recovery</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 18px 35px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-label {
+            background: rgba(255,255,255,0.18);
+            padding: 8px 13px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.18);
+            padding: 9px 15px;
+            border-radius: 7px;
+        }
+
+        .logout:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        .title {
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            margin: 0 0 8px;
+        }
+
+        .title p {
+            margin: 0;
+            color: #777;
+        }
+
+        /* ================= TOP BAR ================= */
+
+        .top-bar {
+            background: white;
+            padding: 20px;
+
+            border-radius: 14px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 20px;
+
+            gap: 15px;
+        }
+
+        .total {
+            font-size: 16px;
+        }
+
+        .count {
+            background: #667eea;
+            color: white;
+
+            padding: 7px 14px;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+
+            margin-left: 5px;
+        }
+
+        .search-box {
+            padding: 10px 14px;
+
+            width: 280px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+        .search-box:focus {
+            border-color: #667eea;
+        }
+
+        /* ================= TABLE SECTION ================= */
+
+        .section {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 14px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f1f3ff;
+
+            padding: 15px;
+
+            text-align: left;
+
+            font-size: 14px;
+
+            color: #444;
+        }
+
+        td {
+            padding: 15px;
+
+            border-bottom: 1px solid #eee;
+
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #fafaff;
+        }
+
+        .id-badge {
+            background: #eef0ff;
+
+            color: #5269d9;
+
+            padding: 6px 10px;
+
+            border-radius: 7px;
+
+            font-weight: bold;
+
+            font-size: 12px;
+        }
+
+        .user-info {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .user-icon {
+            width: 40px;
+            height: 40px;
+
+            border-radius: 50%;
+
+            background: #eef0ff;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 20px;
+        }
+
+        .user-name {
+            font-weight: bold;
+        }
+
+        .email {
+            color: #667eea;
+        }
+
+        .status {
+            background: #d4edda;
+
+            color: #155724;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+
+            padding: 35px;
+
+            color: #888;
+        }
+
+        /* ================= BACK BUTTON ================= */
+
+        .back-btn {
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding: 11px 18px;
+
+            background: #667eea;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #5568d8;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            text-align: center;
+
+            padding: 30px;
+
+            color: #888;
+
+            font-size: 13px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width: 700px) {
+
+            .header {
+                padding: 15px 18px;
+            }
+
+            .admin-label {
+                display: none;
+            }
+
+            .container {
+                width: 95%;
+                margin: 25px auto;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            th,
+            td {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <div class="logo">
+        🎓 Campus Item Recovery
+    </div>
+
+    <div class="header-right">
+
+        <span class="admin-label">
+            🛠️ Administrator
+        </span>
+
+        <a href="/logout" class="logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+
+    <!-- TITLE -->
+
+    <div class="title">
+
+        <h1>
+            👥 Manage Users
+        </h1>
+
+        <p>
+            View and monitor all registered users in the recovery portal.
+        </p>
+
+    </div>
+
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="top-bar">
+
+        <div class="total">
+
+            👥 Total Users:
+
+            <span class="count">
+                {{ users|length }}
+            </span>
+
+        </div>
+
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="🔍 Search users..."
+            onkeyup="searchUsers()"
+        >
+
+    </div>
+
+
+    <!-- ================= USER TABLE ================= -->
+
+    <div class="section">
+
+        <div class="table-container">
+
+            <table id="usersTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            User
+                        </th>
+
+                        <th>
+                            Name
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% if users %}
+
+                    {% for user in users %}
+
+                    <tr>
+
+                        <td>
+
+                            <span class="id-badge">
+                                #{{ user["id"] }}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="user-info">
+
+                                <div class="user-icon">
+                                    👤
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="user-name">
+                                {{ user["name"] }}
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="email">
+                                {{ user["email"] }}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="status">
+                                Active
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="empty"
+                        >
+
+                            👤 No users found.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK BUTTON -->
+
+    <a
+        href="/admin"
+        class="back-btn"
+    >
+        ← Back to Admin Dashboard
+    </a>
+
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<div class="footer">
+
+    © 2026 Campus Item Recovery System | Admin Panel
+
+</div>
+
+
+<!-- ================= SEARCH SCRIPT ================= -->
+
+<script>
+
+function searchUsers() {
+
+    let input =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    let rows =
+        document
+        .getElementById("usersTable")
+        .getElementsByTagName("tbody")[0]
+        .getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+
+        let text =
+            rows[i]
+            .innerText
+            .toLowerCase();
+
+        if (text.includes(input)) {
+
+            rows[i].style.display = "";
+
+        } else {
+
+            rows[i].style.display = "none";
+
+        }
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
+```

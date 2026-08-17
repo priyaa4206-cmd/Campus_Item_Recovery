@@ -4,7 +4,7 @@ import os
 
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from ai.text_matching import calculate_similarity, get_match_status
+from text_matching import calculate_similarity, get_match_status
 
 
 app = Flask(__name__)
